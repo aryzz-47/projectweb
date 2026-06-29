@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Personal Portfolio Web Page with Vibe Coding Concept. Dark theme, music visualizer, developer terminal, and big dream wishlists.">
+    <title>Vibe Coding // Personal Portfolio</title>
+    
+    <!-- CSS Stylesheet -->
+    <link rel="stylesheet" href="style.css">
+    
+    <!-- Font Awesome Icons CDN -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <!-- Ambient Glowing Background Grid overlays -->
+    <div id="ambient-glow"></div>
+    <div id="grid-overlay"></div>
+    
+    <!-- Custom Cursor Trailer -->
+    <div id="custom-cursor"></div>
+
+    <!-- Header Navigation -->
+    <header>
+        <div class="container nav-container">
+            <a href="#" class="logo">
+                vibe<span>//code</span>
+            </a>
+            <nav>
+                <ul>
+                    <li><a href="#hero" class="active">Profile</a></li>
+                    <li><a href="#music">Soundboard</a></li>
+                    <li><a href="#wishlist">Dreams</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- 1. HERO SECTION -->
+    <section id="hero" class="hero-section">
+        <div class="container hero-grid">
+            
+            <!-- Left: Code Terminal Editor Mock -->
+            <div class="code-terminal">
+                <div class="terminal-header">
+                    <div class="terminal-buttons">
+                        <span class="terminal-btn close"></span>
+                        <span class="terminal-btn minimize"></span>
+                        <span class="terminal-btn maximize"></span>
+                    </div>
+                    <div class="terminal-title">profile.js — editor</div>
+                    <div style="width: 38px;"></div>
+                </div>
+                <div class="terminal-body" id="terminal-lines-container">
+                    <!-- Lines injected dynamically by JS typewriter -->
+                </div>
+            </div>
+
+            <!-- Right: Glowing Profile card -->
+            <div class="profile-card">
+                <div class="avatar-wrapper">
+                    <div class="avatar-circle-ring"></div>
+                    <div class="avatar-glow"></div>
+                    <div class="avatar-image">
+                        <img src="profile.png" alt="Profile Photo">
+                    </div>
+                </div>
+                
+                <span class="profile-tag">Vibe Coder</span>
+                <h1 class="profile-name">Vibe Coder</h1>
+                <p class="profile-bio">
+                    Designing immersive digital soundscapes and high-performance frontend code. Vibe Coding late at night under glowing grids.
+                </p>
+                
+                <div class="social-links">
+                    <a href="https://instagram.com" target="_blank" class="social-btn" aria-label="Instagram">
+                        <i class="fab fa-instagram"></i>
+                    </a>
+                    <a href="https://tiktok.com" target="_blank" class="social-btn" aria-label="TikTok">
+                        <i class="fab fa-tiktok"></i>
+                    </a>
+                    <a href="https://github.com" target="_blank" class="social-btn" aria-label="GitHub">
+                        <i class="fab fa-github"></i>
+                    </a>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- 2. MUSIC FAVORITE SECTION -->
+    <section id="music" class="music-section">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-subtitle">Cinematic Soundboard</span>
+                <h2 class="section-title">Midnight Tracklist</h2>
+            </div>
+            
+            <div class="music-grid">
+                
+                <!-- Left: Detailed vinyl player widget -->
+                <div class="music-player-widget">
+                    <div class="disc-container">
+                        <!-- Tonearm node -->
+                        <div class="player-tonearm" id="player-tonearm">
+                            <div class="tonearm-base"></div>
+                            <div class="tonearm-shaft"></div>
+                            <div class="tonearm-head"></div>
+                        </div>
+                        
+                        <!-- Rotating disc -->
+                        <div class="player-disc" id="player-disc">
+                            <div class="disc-vinyl-grooves"></div>
+                            <div class="disc-center-label">
+                                <i class="fas fa-compact-disc"></i>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="player-info">
+                        <h3 class="player-title" id="player-title">Skyfall</h3>
+                        <span class="player-artist" id="player-artist">Adele</span>
+                    </div>
+
+                    <!-- Audio soundwave visualizer canvas -->
+                    <div class="visualizer-container">
+                        <canvas class="visualizer-canvas" id="visualizer"></canvas>
+                    </div>
+
+                    <!-- Progress bar -->
+                    <div class="player-progress-bar" id="player-progress-container">
+                        <div class="player-progress-fill" id="player-progress-fill"></div>
+                    </div>
+
+                    <div class="player-time-display">
+                        <span id="time-current">00:00</span>
+                        <span id="time-duration">04:46</span>
+                    </div>
+
+                    <div class="player-controls">
+                        <!-- Mute synth button -->
+                        <button class="btn-ctrl" id="mute-btn" title="Unmute Ambient Drone Synthesizer" style="opacity: 0.5;">
+                            <i class="fas fa-volume-mute"></i>
+                        </button>
+                        
+                        <button class="btn-ctrl" id="prev-btn" aria-label="Previous Track">
+                            <i class="fas fa-backward-step"></i>
+                        </button>
+                        
+                        <button class="btn-ctrl btn-play" id="play-btn" aria-label="Play/Pause">
+                            <i class="fas fa-play"></i>
+                        </button>
+                        
+                        <button class="btn-ctrl" id="next-btn" aria-label="Next Track">
+                            <i class="fas fa-forward-step"></i>
+                        </button>
+                        
+                        <div style="width: 20px;"></div> <!-- visual spacer matching mute btn balance -->
+                    </div>
+                </div>
+
+                <!-- Right: Playlist card rows -->
+                <div class="songs-list">
+                    
+                    <!-- Song 1 -->
+                    <div class="song-card active" id="song-0">
+                        <div class="song-details-left">
+                            <span class="song-number">01</span>
+                            <div class="song-meta">
+                                <div class="song-title-wrapper">
+                                    <h4 class="song-title">Skyfall</h4>
+                                    <span class="song-tag-main">Main Song</span>
+                                </div>
+                                <span class="song-artist">Adele</span>
+                            </div>
+                        </div>
+                        <div class="song-right">
+                            <!-- Animated bar visualizer when active -->
+                            <div class="soundwave-indicator">
+                                <span class="wave-bar"></span>
+                                <span class="wave-bar"></span>
+                                <span class="wave-bar"></span>
+                                <span class="wave-bar"></span>
+                            </div>
+                            <span class="song-duration">04:46</span>
+                        </div>
+                    </div>
+
+                    <!-- Song 2 -->
+                    <div class="song-card" id="song-1">
+                        <div class="song-details-left">
+                            <span class="song-number">02</span>
+                            <div class="song-meta">
+                                <h4 class="song-title">Run Boy Run</h4>
+                                <span class="song-artist">Woodkid</span>
+                            </div>
+                        </div>
+                        <div class="song-right">
+                            <div class="soundwave-indicator">
+                                <span class="wave-bar"></span>
+                                <span class="wave-bar"></span>
+                                <span class="wave-bar"></span>
+                                <span class="wave-bar"></span>
+                            </div>
+                            <span class="song-duration">03:37</span>
+                        </div>
+                    </div>
+
+                    <!-- Song 3 -->
+                    <div class="song-card" id="song-2">
+                        <div class="song-details-left">
+                            <span class="song-number">03</span>
+                            <div class="song-meta">
+                                <h4 class="song-title">No Time To Die</h4>
+                                <span class="song-artist">Billie Eilish</span>
+                            </div>
+                        </div>
+                        <div class="song-right">
+                            <div class="soundwave-indicator">
+                                <span class="wave-bar"></span>
+                                <span class="wave-bar"></span>
+                                <span class="wave-bar"></span>
+                                <span class="wave-bar"></span>
+                            </div>
+                            <span class="song-duration">04:02</span>
+                        </div>
+                    </div>
+
+                    <!-- Song 4 -->
+                    <div class="song-card" id="song-3">
+                        <div class="song-details-left">
+                            <span class="song-number">04</span>
+                            <div class="song-meta">
+                                <h4 class="song-title">Human</h4>
+                                <span class="song-artist">Rag'n'Bone Man</span>
+                            </div>
+                        </div>
+                        <div class="song-right">
+                            <div class="soundwave-indicator">
+                                <span class="wave-bar"></span>
+                                <span class="wave-bar"></span>
+                                <span class="wave-bar"></span>
+                                <span class="wave-bar"></span>
+                            </div>
+                            <span class="song-duration">03:19</span>
+                        </div>
+                    </div>
+
+                    <!-- Song 5 -->
+                    <div class="song-card" id="song-4">
+                        <div class="song-details-left">
+                            <span class="song-number">05</span>
+                            <div class="song-meta">
+                                <h4 class="song-title">Call Out My Name</h4>
+                                <span class="song-artist">The Weeknd</span>
+                            </div>
+                        </div>
+                        <div class="song-right">
+                            <div class="soundwave-indicator">
+                                <span class="wave-bar"></span>
+                                <span class="wave-bar"></span>
+                                <span class="wave-bar"></span>
+                                <span class="wave-bar"></span>
+                            </div>
+                            <span class="song-duration">03:48</span>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. WISHLIST SECTION -->
+    <section id="wishlist" class="wishlist-section">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-subtitle">The Big Dreams</span>
+                <h2 class="section-title">Ecosystem Roadmap</h2>
+            </div>
+            
+            <div class="wishlist-grid">
+                
+                <!-- Wish 1: BMW E36 -->
+                <div class="wishlist-card" id="wishlist-bmw">
+                    <div class="wish-media">
+                        <img src="wishlist_bmw.png" alt="BMW E36">
+                        <div class="wish-overlay"></div>
+                    </div>
+                    <div class="wish-content">
+                        <div class="wish-details">
+                            <span class="wish-num">ROADMAP 01</span>
+                            <h3 class="wish-title">BMW E36</h3>
+                            <p class="wish-desc">Classic Drift & Stance Car. Restoration under deep dark aesthetic builds.</p>
+                        </div>
+                        <div class="wish-footer">
+                            <div class="checkbox-wrapper">
+                                <div class="custom-checkbox">
+                                    <i class="fas fa-check"></i>
+                                </div>
+                                <span class="status-label">
+                                    <span class="status-spinner"></span> In Progress (Stance Restoration)
+                                </span>
+                            </div>
+                            <div class="wish-progress">
+                                <div class="wish-progress-bar"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Wish 2: Harley Sportster -->
+                <div class="wishlist-card" id="wishlist-harley">
+                    <div class="wish-media">
+                        <img src="wishlist_harley.png" alt="Harley-Davidson">
+                        <div class="wish-overlay"></div>
+                    </div>
+                    <div class="wish-content">
+                        <div class="wish-details">
+                            <span class="wish-num">ROADMAP 02</span>
+                            <h3 class="wish-title">Harley-Davidson Sportster</h3>
+                            <p class="wish-desc">Custom cruiser motorcycle. Deep rumbling exhaust, blacked-out components.</p>
+                        </div>
+                        <div class="wish-footer">
+                            <div class="checkbox-wrapper">
+                                <div class="custom-checkbox">
+                                    <i class="fas fa-check"></i>
+                                </div>
+                                <span class="status-label">
+                                    <span class="status-spinner"></span> In Progress (Cruiser Fund)
+                                </span>
+                            </div>
+                            <div class="wish-progress">
+                                <div class="wish-progress-bar"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Wish 3: Dream House -->
+                <div class="wishlist-card" id="wishlist-house">
+                    <div class="wish-media">
+                        <img src="wishlist_house.png" alt="Dream Villa">
+                        <div class="wish-overlay"></div>
+                    </div>
+                    <div class="wish-content">
+                        <div class="wish-details">
+                            <span class="wish-num">ROADMAP 03</span>
+                            <h3 class="wish-title">Rumah Impian</h3>
+                            <p class="wish-desc">Modern & Minimalist House. Massive glass windows, dark concrete panels, smart system.</p>
+                        </div>
+                        <div class="wish-footer">
+                            <div class="checkbox-wrapper">
+                                <div class="custom-checkbox">
+                                    <i class="fas fa-check"></i>
+                                </div>
+                                <span class="status-label">
+                                    <span class="status-spinner"></span> In Progress (Design & Planning)
+                                </span>
+                            </div>
+                            <div class="wish-progress">
+                                <div class="wish-progress-bar"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Wish 4: Work Setup -->
+                <div class="wishlist-card" id="wishlist-setup">
+                    <div class="wish-media">
+                        <img src="wishlist_setup.png" alt="Work Setup">
+                        <div class="wish-overlay"></div>
+                    </div>
+                    <div class="wish-content">
+                        <div class="wish-details">
+                            <span class="wish-num">ROADMAP 04</span>
+                            <h3 class="wish-title">Setup Kerja & Finansial</h3>
+                            <p class="wish-desc">High-Performance Ecosystem. Multi-monitor setups, custom mechanical keys, solar independence.</p>
+                        </div>
+                        <div class="wish-footer">
+                            <div class="checkbox-wrapper">
+                                <div class="custom-checkbox">
+                                    <i class="fas fa-check"></i>
+                                </div>
+                                <span class="status-label">
+                                    <span class="status-spinner"></span> In Progress (Asset Sourcing)
+                                </span>
+                            </div>
+                            <div class="wish-progress">
+                                <div class="wish-progress-bar"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Wish 5: Financial Freedom -->
+                <div class="wishlist-card" id="wishlist-freedom">
+                    <div class="wish-media">
+                        <!-- Abstract CSS artwork since the concept of financial freedom is ethereal -->
+                        <div class="abstract-art-freedom">
+                            <div class="particles-bg"></div>
+                            <div class="floating-orb"></div>
+                        </div>
+                        <div class="wish-overlay"></div>
+                    </div>
+                    <div class="wish-content">
+                        <div class="wish-details">
+                            <span class="wish-num">ROADMAP 05</span>
+                            <h3 class="wish-title">Kebebasan Waktu & Finansial</h3>
+                            <p class="wish-desc">Financial Freedom. Passive compounding assets yielding pure time liberation.</p>
+                        </div>
+                        <div class="wish-footer">
+                            <div class="checkbox-wrapper">
+                                <div class="custom-checkbox">
+                                    <i class="fas fa-check"></i>
+                                </div>
+                                <span class="status-label">
+                                    <span class="status-spinner"></span> In Progress (Wealth Compounding)
+                                </span>
+                            </div>
+                            <div class="wish-progress">
+                                <div class="wish-progress-bar"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="container footer-content">
+            <div class="footer-text">
+                &copy; 2026 Vibe Coder. Crafted in dark mode with luxurious vibe coding aesthetic.
+            </div>
+            <div class="footer-mono">
+                <i class="fas fa-terminal"></i> STATUS: <span>[VIBE_ACTIVE]</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Script file -->
+    <script src="script.js"></script>
+</body>
+</html>
